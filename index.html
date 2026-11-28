@@ -1,0 +1,2678 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Kỷ Luật" />
+  <meta name="theme-color" content="#F3F4F6" id="meta-theme-color" />
+  <title>Kỷ Luật</title>
+
+  <!-- Google Fonts: Cormorant Garamond Italic (dự phòng thanh đậm cho 1FTV VIP Ragille Italic) & Be Vietnam Pro chuẩn tiếng Việt -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,300;1,400;1,500;1,600;1,700&family=Cormorant+Garamond:ital,wght@1,600;1,700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ============================================================
+       DESIGN TOKENS — APPLE LIQUID GLASS & CAM #FF6600
+    ============================================================ */
+    :root {
+      --accent: #FF6600;
+      --accent-deep: #D44800;
+      --accent-soft: rgba(255, 102, 0, 0.14);
+      --green-live: #34C759;
+
+      --bg-base: #EEF0F4;
+      --bg-orb-1: rgba(255, 102, 0, 0.08);
+      --bg-orb-2: rgba(160, 175, 200, 0.18);
+
+      --glass-bg: rgba(255, 255, 255, 0.72);
+      --glass-bg-strong: rgba(255, 255, 255, 0.86);
+      --glass-border: rgba(255, 255, 255, 0.85);
+      --glass-border-outer: rgba(15, 23, 42, 0.07);
+      --glass-highlight: inset 0 1.5px 0 rgba(255, 255, 255, 0.95), inset 0 -1px 0 rgba(15, 23, 42, 0.04);
+
+      --shadow-card:
+        0 10px 28px -8px rgba(15, 23, 42, 0.10),
+        0 3px 10px -2px rgba(15, 23, 42, 0.06),
+        0 0 0 1px rgba(15, 23, 42, 0.045);
+      --shadow-card-hover:
+        0 18px 36px -10px rgba(15, 23, 42, 0.14),
+        0 6px 16px -4px rgba(15, 23, 42, 0.08),
+        0 0 0 1px rgba(15, 23, 42, 0.06);
+      --shadow-done:
+        0 18px 34px -10px rgba(255, 102, 0, 0.42),
+        0 6px 16px -4px rgba(212, 72, 0, 0.24),
+        inset 0 1.5px 0 rgba(255, 255, 255, 0.35);
+
+      --ink-primary: #111317;
+      --ink-secondary: #525866;
+      --ink-muted: #868E9C;
+      --ink-caption: rgba(17, 19, 23, 0.46);
+
+      --slider-track: #DFE2E8;
+      --slider-text: #4B515E;
+      --input-bg: rgba(242, 244, 248, 0.85);
+      --input-border: rgba(15, 23, 42, 0.10);
+      --divider: rgba(15, 23, 42, 0.07);
+
+      --radius-outer: 30px;
+      --radius-card: 24px;
+      --radius-inner: 16px;
+      --radius-pill: 999px;
+
+      --ease-apple: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-spring: cubic-bezier(0.28, 1.18, 0.42, 1);
+    }
+
+    html.dark {
+      --bg-base: #0B0C0F;
+      --bg-orb-1: rgba(255, 102, 0, 0.10);
+      --bg-orb-2: rgba(56, 66, 86, 0.22);
+
+      --glass-bg: rgba(26, 28, 34, 0.72);
+      --glass-bg-strong: rgba(32, 35, 42, 0.88);
+      --glass-border: rgba(255, 255, 255, 0.13);
+      --glass-border-outer: rgba(255, 255, 255, 0.07);
+      --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.15), inset 0 -1px 0 rgba(0, 0, 0, 0.45);
+
+      --shadow-card:
+        0 14px 32px -10px rgba(0, 0, 0, 0.62),
+        0 4px 12px -2px rgba(0, 0, 0, 0.42),
+        0 0 0 1px rgba(255, 255, 255, 0.07);
+      --shadow-card-hover:
+        0 20px 42px -10px rgba(0, 0, 0, 0.74),
+        0 8px 18px -4px rgba(0, 0, 0, 0.50),
+        0 0 0 1px rgba(255, 255, 255, 0.11);
+      --shadow-done:
+        0 20px 38px -10px rgba(255, 102, 0, 0.48),
+        0 6px 16px -4px rgba(255, 102, 0, 0.28),
+        inset 0 1.5px 0 rgba(255, 255, 255, 0.32);
+
+      --ink-primary: #F5F6F8;
+      --ink-secondary: #A6ADBB;
+      --ink-muted: #767E8F;
+      --ink-caption: rgba(245, 246, 248, 0.44);
+
+      --slider-track: #22252C;
+      --slider-text: #A5ACBA;
+      --input-bg: rgba(14, 16, 20, 0.65);
+      --input-border: rgba(255, 255, 255, 0.11);
+      --divider: rgba(255, 255, 255, 0.08);
+    }
+
+    /* ============================================================
+       RESET & BASE LAYOUT
+    ============================================================ */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-base);
+      color: var(--ink-primary);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+      transition: background-color 0.4s var(--ease-apple), color 0.4s var(--ease-apple);
+    }
+
+    /* Nền kính ánh sáng dịu nhẹ */
+    .ambient-backdrop {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .ambient-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(88px);
+      will-change: transform;
+    }
+
+    .ambient-orb.orb-1 {
+      width: 420px;
+      height: 420px;
+      top: -140px;
+      right: -120px;
+      background: var(--bg-orb-1);
+      animation: ambientFloat 22s ease-in-out infinite alternate;
+    }
+
+    .ambient-orb.orb-2 {
+      width: 460px;
+      height: 460px;
+      bottom: -180px;
+      left: -140px;
+      background: var(--bg-orb-2);
+      animation: ambientFloat 26s ease-in-out infinite alternate-reverse;
+    }
+
+    @keyframes ambientFloat {
+      0% { transform: translate3d(0, 0, 0) scale(1); }
+      100% { transform: translate3d(26px, 22px, 0) scale(1.06); }
+    }
+
+    /* Khung ứng dụng mở rộng 560px cho khoảng thở 3D thoải mái */
+    .app-shell {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 560px;
+      margin: 0 auto;
+      padding: max(26px, env(safe-area-inset-top) + 14px) 22px max(52px, env(safe-area-inset-bottom) + 28px);
+    }
+
+    /* ============================================================
+       HEADER — TIÊU ĐỀ KỶ LUẬT CỠ LỚN & DÒNG TỰ NHẮC MỜ
+    ============================================================ */
+    .app-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .header-left {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .date-line {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-bottom: 4px;
+    }
+
+    .date-day-badge {
+      color: var(--ink-primary);
+      font-weight: 800;
+      transition: color 0.35s var(--ease-apple);
+    }
+
+    .date-day-badge.is-completed {
+      color: var(--accent-deep);
+    }
+
+    .app-title {
+      margin: 0;
+      font-family: '1FTV VIP Ragille Italic', '1FTV VIP Ragille', 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-weight: 700;
+      font-size: clamp(3.15rem, 11vw, 3.85rem);
+      line-height: 1.02;
+      letter-spacing: -0.025em;
+      color: var(--ink-primary);
+      user-select: none;
+    }
+
+    /* Dòng tự nhắc in nghiêng mờ ngay dưới tiêu đề */
+    .mantra-wrap {
+      margin-top: 8px;
+      max-width: 100%;
+    }
+
+    .mantra-display {
+      margin: 0;
+      font-size: 0.9rem;
+      font-weight: 400;
+      font-style: italic;
+      line-height: 1.45;
+      color: var(--ink-caption);
+      cursor: pointer;
+      padding: 4px 8px;
+      margin-left: -8px;
+      border-radius: 10px;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .mantra-display:hover {
+      background: rgba(128, 128, 128, 0.09);
+      color: var(--ink-secondary);
+    }
+
+    .mantra-input {
+      width: 100%;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-style: italic;
+      color: var(--ink-primary);
+      background: var(--glass-bg-strong);
+      border: 1.5px solid var(--accent);
+      border-radius: 12px;
+      padding: 8px 12px;
+      outline: none;
+      box-shadow: 0 4px 16px rgba(255, 102, 0, 0.14);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding-top: 6px;
+      flex-shrink: 0;
+    }
+
+    .glass-icon-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      border: 1px solid var(--glass-border);
+      background: var(--glass-bg);
+      backdrop-filter: blur(22px) saturate(180%);
+      -webkit-backdrop-filter: blur(22px) saturate(180%);
+      box-shadow: var(--shadow-card), var(--glass-highlight);
+      color: var(--ink-primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.25s var(--ease-spring), box-shadow 0.25s var(--ease-apple), color 0.2s ease;
+    }
+
+    .glass-icon-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-card-hover), var(--glass-highlight);
+    }
+
+    .glass-icon-btn:active {
+      transform: scale(0.93);
+    }
+
+    /* ============================================================
+       HERO CARD — VIỆC TIẾP THEO (1 CHẠM) & CHẤM XANH HOẠT ĐỘNG
+    ============================================================ */
+    .hero-card {
+      position: relative;
+      border-radius: var(--radius-outer);
+      padding: 20px 22px;
+      margin-bottom: 20px;
+      background: var(--glass-bg);
+      backdrop-filter: blur(26px) saturate(190%);
+      -webkit-backdrop-filter: blur(26px) saturate(190%);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--shadow-card), var(--glass-highlight);
+      transition: transform 0.35s var(--ease-apple), box-shadow 0.35s var(--ease-apple);
+      overflow: hidden;
+    }
+
+    .hero-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .live-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink-secondary);
+    }
+
+    /* Dấu chấm xanh lá hoạt động đặt tại Việc tiếp theo */
+    .live-dot {
+      position: relative;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background-color: var(--green-live);
+      box-shadow: 0 0 8px rgba(52, 199, 89, 0.65);
+      flex-shrink: 0;
+    }
+
+    .live-dot::after {
+      content: '';
+      position: absolute;
+      inset: -4px;
+      border-radius: 50%;
+      border: 1.5px solid var(--green-live);
+      opacity: 0;
+      animation: greenPulse 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+    }
+
+    @keyframes greenPulse {
+      0% { transform: scale(0.65); opacity: 0.75; }
+      70% { transform: scale(1.75); opacity: 0; }
+      100% { transform: scale(1.75); opacity: 0; }
+    }
+
+    .hero-counter {
+      font-size: 0.8rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink-muted);
+    }
+
+    .hero-counter strong {
+      color: var(--accent);
+      font-weight: 800;
+    }
+
+    .hero-body {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .hero-info {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .hero-time {
+      font-size: 0.84rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.01em;
+      color: var(--accent);
+      margin-bottom: 3px;
+    }
+
+    .hero-title {
+      margin: 0;
+      font-size: 1.18rem;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.28;
+      color: var(--ink-primary);
+    }
+
+    .hero-desc {
+      margin: 4px 0 0;
+      font-size: 0.84rem;
+      font-style: italic;
+      font-weight: 400;
+      line-height: 1.42;
+      color: var(--ink-secondary);
+    }
+
+    .hero-cta {
+      flex-shrink: 0;
+      border: none;
+      border-radius: 18px;
+      padding: 13px 18px;
+      background: linear-gradient(180deg, #FF7417 0%, #FF6600 60%, #E85800 100%);
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      cursor: pointer;
+      box-shadow:
+        0 10px 22px -6px rgba(255, 102, 0, 0.52),
+        inset 0 1px 0 rgba(255, 255, 255, 0.35);
+      transition: transform 0.24s var(--ease-spring), box-shadow 0.24s var(--ease-apple), opacity 0.2s ease;
+    }
+
+    .hero-cta:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow:
+        0 14px 26px -6px rgba(255, 102, 0, 0.62),
+        inset 0 1px 0 rgba(255, 255, 255, 0.42);
+    }
+
+    .hero-cta:active {
+      transform: scale(0.95);
+    }
+
+    .hero-cta.is-finished {
+      background: var(--slider-track);
+      color: var(--ink-secondary);
+      box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.08);
+    }
+
+    /* Thanh tiến độ đồng tâm gọn gàng — không hiệu ứng vệt sáng chạy qua */
+    .progress-rail {
+      margin-top: 16px;
+      height: 8px;
+      width: 100%;
+      border-radius: var(--radius-pill);
+      background: var(--slider-track);
+      padding: 1.5px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: var(--radius-pill);
+      background: var(--accent);
+      transition: width 0.7s var(--ease-apple);
+    }
+
+    /* ============================================================
+       THANH TRƯỢT 3 CHẾ ĐỘ — NỀN XÁM PHẲNG, TRƯỢT MỀM TRÁI ↔ PHẢI
+    ============================================================ */
+    .segmented-shell {
+      margin-bottom: 8px;
+    }
+
+    .segmented-track {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      padding: 5px;
+      border-radius: 20px;
+      background: var(--slider-track);
+      box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.08);
+      user-select: none;
+      touch-action: pan-y;
+    }
+
+    .segmented-pill {
+      position: absolute;
+      top: 5px;
+      bottom: 5px;
+      left: 5px;
+      width: calc((100% - 10px) / 3);
+      border-radius: 15px;
+      background: #FF6600;
+      box-shadow:
+        0 6px 16px -4px rgba(255, 102, 0, 0.46),
+        0 2px 5px rgba(0, 0, 0, 0.14),
+        inset 0 1px 0 rgba(255, 255, 255, 0.28);
+      z-index: 1;
+      pointer-events: none;
+      will-change: transform;
+      transition: transform 0.62s var(--ease-apple);
+    }
+
+    .segmented-pill.is-dragging,
+    .segmented-pill.no-anim {
+      transition: none !important;
+    }
+
+    .segmented-btn {
+      position: relative;
+      z-index: 2;
+      border: none;
+      background: transparent;
+      padding: 12px 8px;
+      border-radius: 15px;
+      font-family: inherit;
+      font-size: 0.87rem;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      color: var(--slider-text);
+      cursor: pointer;
+      transition: color 0.36s var(--ease-apple);
+      white-space: nowrap;
+      user-select: none;
+    }
+
+    .segmented-btn.is-active {
+      color: #FFFFFF;
+    }
+
+    /* ============================================================
+       KHUNG SLIDE CHUYỂN MƯỢT TRÁI ↔ PHẢI & KHÔNG CẮT VIỀN 3D
+    ============================================================ */
+    .slides-viewport {
+      position: relative;
+      overflow: hidden;
+      margin: 0 -18px;
+      width: calc(100% + 36px);
+      transition: height 0.56s var(--ease-apple);
+    }
+
+    .slide-track {
+      display: flex;
+      width: 100%;
+      align-items: flex-start;
+      will-change: transform;
+      transition: transform 0.62s var(--ease-apple);
+    }
+
+    .slide-track.is-dragging,
+    .slide-track.no-anim {
+      transition: none !important;
+    }
+
+    .slide-panel {
+      flex: 0 0 100%;
+      width: 100%;
+      min-width: 100%;
+      padding: 14px 18px 28px;
+      opacity: 0.32;
+      transform: scale(0.975);
+      transition: opacity 0.52s var(--ease-apple), transform 0.58s var(--ease-apple);
+    }
+
+    .slide-panel.is-active {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    /* ============================================================
+       DANH SÁCH KHUNG GIỜ — HIỆU ỨNG RÓT BIA CHẬM 1.45s & NẢY 3D
+    ============================================================ */
+    .task-list {
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+    }
+
+    .task-card {
+      position: relative;
+      border-radius: var(--radius-card);
+      padding: 18px 20px;
+      background: var(--glass-bg);
+      backdrop-filter: blur(22px) saturate(185%);
+      -webkit-backdrop-filter: blur(22px) saturate(185%);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--shadow-card), var(--glass-highlight);
+      cursor: pointer;
+      overflow: hidden;
+      user-select: none;
+      transform: translate3d(0, 0, 0) scale(1);
+      transition:
+        transform 0.65s var(--ease-spring),
+        box-shadow 0.65s var(--ease-apple),
+        border-color 0.55s var(--ease-apple);
+      will-change: transform;
+    }
+
+    .task-card:hover {
+      transform: translate3d(0, -2px, 0) scale(1.006);
+      box-shadow: var(--shadow-card-hover), var(--glass-highlight);
+    }
+
+    .task-card:active {
+      transform: translate3d(0, 0, 0) scale(0.985);
+    }
+
+    /* Khi hoàn thành: nổi 3D hướng về phía trước */
+    .task-card.is-done {
+      transform: translate3d(0, -4px, 0) scale(1.018);
+      border-color: rgba(255, 165, 102, 0.65);
+      box-shadow: var(--shadow-done);
+    }
+
+    .task-card.is-done:hover {
+      transform: translate3d(0, -5px, 0) scale(1.022);
+    }
+
+    /* Lớp chất lỏng màu cam rót chậm từ đáy lên */
+    .beer-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+      border-radius: inherit;
+    }
+
+    .beer-liquid {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 122%;
+      background: linear-gradient(180deg, #FF7A1F 0%, #FF6600 42%, #E55500 100%);
+      transform: translate3d(0, 105%, 0);
+      transition: transform 0.85s var(--ease-apple);
+      will-change: transform;
+    }
+
+    .task-card.is-done .beer-liquid {
+      transform: translate3d(0, 0%, 0);
+      transition: transform 1.45s cubic-bezier(0.22, 0.88, 0.28, 1);
+    }
+
+    /* Hai lớp sóng bọt kem mềm phía trên mặt chất lỏng */
+    .beer-wave {
+      position: absolute;
+      top: -15px;
+      left: -40%;
+      width: 180%;
+      height: 28px;
+      background: rgba(255, 240, 224, 0.42);
+      border-radius: 46% 54% 48% 52% / 75% 75% 25% 25%;
+      animation: beerWaveDrift 3.6s ease-in-out infinite alternate;
+      pointer-events: none;
+    }
+
+    .beer-wave.wave-2 {
+      top: -11px;
+      left: -25%;
+      background: rgba(255, 194, 145, 0.34);
+      border-radius: 52% 48% 55% 45% / 70% 70% 30% 30%;
+      animation-duration: 4.5s;
+      animation-direction: alternate-reverse;
+    }
+
+    @keyframes beerWaveDrift {
+      0% { transform: translate3d(-4%, 0, 0) rotate(-0.6deg); }
+      100% { transform: translate3d(5%, 2px, 0) rotate(0.6deg); }
+    }
+
+    /* Các bọt khí nhỏ sủi nhẹ từ đáy lên khi đã rót đầy */
+    .beer-bubble {
+      position: absolute;
+      bottom: -10px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.42);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .task-card.is-done .beer-bubble {
+      animation: bubbleRise var(--dur, 2.8s) ease-in var(--delay, 0s) infinite;
+    }
+
+    @keyframes bubbleRise {
+      0% { transform: translate3d(0, 0, 0) scale(0.7); opacity: 0; }
+      18% { opacity: 0.72; }
+      80% { opacity: 0.36; }
+      100% { transform: translate3d(var(--drift, 4px), -125px, 0) scale(1.15); opacity: 0; }
+    }
+
+    /* Nội dung chữ nằm trên lớp chất lỏng */
+    .task-content {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .task-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .task-time {
+      font-size: 0.85rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.015em;
+      color: var(--accent);
+      transition: color 0.6s ease 0.2s;
+    }
+
+    .task-stamp {
+      font-size: 0.74rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: rgba(255, 255, 255, 0.9);
+      opacity: 0;
+      transform: translateY(4px);
+      transition: opacity 0.45s ease 0.35s, transform 0.45s var(--ease-apple) 0.35s;
+    }
+
+    .task-card.is-done .task-stamp {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .task-title {
+      margin: 0;
+      font-size: 1.06rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.3;
+      color: var(--ink-primary);
+      transition: color 0.6s ease 0.22s;
+    }
+
+    /* Mô tả in nghiêng nhạt không dấu ngoặc */
+    .task-desc {
+      margin: 2px 0 0;
+      font-size: 0.84rem;
+      font-weight: 400;
+      font-style: italic;
+      line-height: 1.44;
+      color: var(--ink-secondary);
+      transition: color 0.6s ease 0.25s;
+    }
+
+    .task-card.is-done .task-time,
+    .task-card.is-done .task-title {
+      color: #FFFFFF;
+    }
+
+    .task-card.is-done .task-desc {
+      color: rgba(255, 255, 255, 0.86);
+    }
+
+    /* ============================================================
+       Ô NHẬP THU NHẬP SHOPEEFOOD TINH GỌN NGAY DƯỚI MỤC CHẠY ĐƠN
+    ============================================================ */
+    .inline-income-box {
+      position: relative;
+      z-index: 3;
+      margin-top: 13px;
+      padding-top: 12px;
+      border-top: 1px solid var(--divider);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: border-color 0.5s ease;
+    }
+
+    .task-card.is-done .inline-income-box {
+      border-top-color: rgba(255, 255, 255, 0.24);
+    }
+
+    .inline-input-wrap {
+      position: relative;
+      flex: 1;
+      display: flex;
+      align-items: center;
+    }
+
+    .inline-income-input {
+      width: 100%;
+      border: 1px solid var(--input-border);
+      background: var(--input-bg);
+      color: var(--ink-primary);
+      border-radius: 13px;
+      padding: 10px 46px 10px 13px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      outline: none;
+      transition: border-color 0.25s ease, background-color 0.35s ease, color 0.35s ease;
+    }
+
+    .inline-income-input:focus {
+      border-color: var(--accent);
+    }
+
+    .task-card.is-done .inline-income-input {
+      background: rgba(255, 255, 255, 0.18);
+      border-color: rgba(255, 255, 255, 0.34);
+      color: #FFFFFF;
+    }
+
+    .task-card.is-done .inline-income-input::placeholder {
+      color: rgba(255, 255, 255, 0.68);
+    }
+
+    .inline-unit {
+      position: absolute;
+      right: 12px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+      pointer-events: none;
+    }
+
+    .task-card.is-done .inline-unit {
+      color: rgba(255, 255, 255, 0.85);
+    }
+
+    .inline-save-btn {
+      border: none;
+      border-radius: 13px;
+      padding: 10px 15px;
+      background: var(--ink-primary);
+      color: var(--bg-base);
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: transform 0.2s var(--ease-spring), opacity 0.2s ease, background-color 0.35s ease, color 0.35s ease;
+    }
+
+    .inline-save-btn:active {
+      transform: scale(0.94);
+    }
+
+    .task-card.is-done .inline-save-btn {
+      background: #FFFFFF;
+      color: var(--accent-deep);
+    }
+
+    /* ============================================================
+       TAB SHOPEEFOOD — TINH GỌN, VNĐ + QUY ĐỔI USD ($)
+    ============================================================ */
+    .sf-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .sf-totals-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.9fr;
+      gap: 12px;
+    }
+
+    @media (max-width: 420px) {
+      .sf-totals-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .glass-panel {
+      border-radius: var(--radius-card);
+      padding: 19px 20px;
+      background: var(--glass-bg);
+      backdrop-filter: blur(22px) saturate(185%);
+      -webkit-backdrop-filter: blur(22px) saturate(185%);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--shadow-card), var(--glass-highlight);
+    }
+
+    .sf-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-bottom: 8px;
+    }
+
+    .sf-amount-vnd {
+      font-size: 1.55rem;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      font-variant-numeric: tabular-nums;
+      color: var(--accent);
+      line-height: 1.15;
+    }
+
+    .sf-amount-vnd span {
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-left: 3px;
+      color: var(--ink-secondary);
+    }
+
+    .sf-amount-usd {
+      font-size: 1.48rem;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink-primary);
+      line-height: 1.15;
+    }
+
+    .sf-rate-note {
+      margin-top: 6px;
+      font-size: 0.74rem;
+      font-style: italic;
+      color: var(--ink-muted);
+    }
+
+    .sf-form-row {
+      display: flex;
+      gap: 9px;
+      margin-top: 10px;
+    }
+
+    .sf-main-input {
+      flex: 1;
+      border: 1px solid var(--input-border);
+      background: var(--input-bg);
+      color: var(--ink-primary);
+      border-radius: 15px;
+      padding: 12px 48px 12px 14px;
+      font-family: inherit;
+      font-size: 0.96rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      outline: none;
+      transition: border-color 0.25s ease;
+    }
+
+    .sf-main-input:focus {
+      border-color: var(--accent);
+    }
+
+    .sf-submit-btn {
+      border: none;
+      border-radius: 15px;
+      padding: 12px 18px;
+      background: var(--accent);
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 8px 20px -6px rgba(255, 102, 0, 0.5);
+      transition: transform 0.22s var(--ease-spring);
+    }
+
+    .sf-submit-btn:active {
+      transform: scale(0.95);
+    }
+
+    .sf-history-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-top: 12px;
+    }
+
+    .sf-history-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 14px;
+      border-radius: 15px;
+      background: var(--input-bg);
+      border: 1px solid var(--divider);
+    }
+
+    .sf-hist-date {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--ink-secondary);
+    }
+
+    .sf-hist-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .sf-hist-val {
+      font-size: 0.92rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink-primary);
+    }
+
+    .sf-hist-del {
+      width: 28px;
+      height: 28px;
+      border: none;
+      border-radius: 9px;
+      background: transparent;
+      color: var(--ink-muted);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .sf-hist-del:hover {
+      background: rgba(255, 59, 48, 0.12);
+      color: #FF3B30;
+    }
+
+    .sf-empty {
+      margin: 10px 0 2px;
+      font-size: 0.86rem;
+      font-style: italic;
+      color: var(--ink-muted);
+    }
+
+    /* ============================================================
+       MODAL SAO LƯU & ĐÓNG GÓI ỨNG DỤNG IOS PWA
+    ============================================================ */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(10, 12, 16, 0.48);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s var(--ease-apple);
+    }
+
+    .modal-backdrop.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-sheet {
+      width: 100%;
+      max-width: 440px;
+      max-height: 88vh;
+      overflow-y: auto;
+      border-radius: 28px;
+      padding: 22px;
+      background: var(--glass-bg-strong);
+      backdrop-filter: blur(28px) saturate(190%);
+      -webkit-backdrop-filter: blur(28px) saturate(190%);
+      border: 1px solid var(--glass-border);
+      box-shadow: 0 28px 60px -12px rgba(0, 0, 0, 0.38), var(--glass-highlight);
+      transform: translateY(18px) scale(0.96);
+      transition: transform 0.36s var(--ease-apple);
+    }
+
+    .modal-backdrop.is-open .modal-sheet {
+      transform: translateY(0) scale(1);
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .modal-title {
+      margin: 0;
+      font-size: 1.12rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .modal-section {
+      padding: 14px;
+      border-radius: 18px;
+      background: var(--input-bg);
+      border: 1px solid var(--divider);
+      margin-bottom: 12px;
+    }
+
+    .modal-section h4 {
+      margin: 0 0 6px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--ink-primary);
+    }
+
+    .modal-section p {
+      margin: 0 0 12px;
+      font-size: 0.8rem;
+      line-height: 1.48;
+      color: var(--ink-secondary);
+    }
+
+    .btn-primary-full {
+      width: 100%;
+      border: none;
+      border-radius: 14px;
+      padding: 12px 16px;
+      background: var(--accent);
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 8px 20px -6px rgba(255, 102, 0, 0.5);
+      transition: transform 0.2s var(--ease-spring);
+    }
+
+    .btn-primary-full:active {
+      transform: scale(0.97);
+    }
+
+    .modal-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn-secondary {
+      flex: 1;
+      border: 1px solid var(--input-border);
+      border-radius: 13px;
+      padding: 10px 12px;
+      background: var(--glass-bg);
+      color: var(--ink-primary);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.2s var(--ease-spring);
+    }
+
+    .btn-secondary:active {
+      transform: scale(0.96);
+    }
+
+    .backup-textarea {
+      width: 100%;
+      min-height: 76px;
+      margin-top: 10px;
+      border-radius: 13px;
+      border: 1px solid var(--input-border);
+      background: var(--glass-bg);
+      color: var(--ink-primary);
+      padding: 10px 12px;
+      font-family: monospace;
+      font-size: 0.75rem;
+      resize: vertical;
+      outline: none;
+    }
+
+    /* ============================================================
+       TOAST THÔNG BÁO (THAY THẾ HOÀN TOÀN ALERT)
+    ============================================================ */
+    .toast-pill {
+      position: fixed;
+      left: 50%;
+      bottom: max(22px, env(safe-area-inset-bottom) + 12px);
+      transform: translate3d(-50%, 24px, 0);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 90;
+      padding: 11px 18px;
+      border-radius: var(--radius-pill);
+      background: rgba(17, 19, 23, 0.9);
+      color: #FFFFFF;
+      font-size: 0.84rem;
+      font-weight: 700;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.28);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      transition: opacity 0.28s var(--ease-apple), transform 0.34s var(--ease-apple);
+      white-space: nowrap;
+      max-width: calc(100vw - 32px);
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    html.dark .toast-pill {
+      background: rgba(245, 246, 248, 0.94);
+      color: #111317;
+    }
+
+    .toast-pill.is-visible {
+      opacity: 1;
+      transform: translate3d(-50%, 0, 0);
+    }
+  </style>
+</head>
+<body>
+  <!-- Nền ánh sáng mờ Apple Liquid Glass -->
+  <div class="ambient-backdrop" aria-hidden="true">
+    <div class="ambient-orb orb-1"></div>
+    <div class="ambient-orb orb-2"></div>
+  </div>
+
+  <main class="app-shell">
+    <!-- HEADER: Không logo góc trái, tiêu đề Kỷ Luật cỡ lớn, dòng tự nhắc in mờ ngay dưới -->
+    <header class="app-header">
+      <div class="header-left">
+        <div class="date-line">
+          <span class="date-day-badge" id="header-day-name">Hôm nay</span>
+          <span>•</span>
+          <span id="header-date-str"></span>
+        </div>
+        <h1 class="app-title">Kỷ Luật</h1>
+        <div class="mantra-wrap" id="mantra-wrap">
+          <p class="mantra-display" id="mantra-display" title="Chạm để sửa dòng tự nhắc"></p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button class="glass-icon-btn" id="btn-theme" type="button" aria-label="Đổi giao diện sáng tối" title="Đổi giao diện sáng tối"></button>
+        <button class="glass-icon-btn" id="btn-backup" type="button" aria-label="Sao lưu và tải gói iOS" title="Sao lưu & Tải gói cài đặt iOS">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3v12"></path>
+            <path d="m7 10 5 5 5-5"></path>
+            <path d="M5 20h14"></path>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- THẺ VIỆC TIẾP THEO (1 CHẠM) + DẤU CHẤM XANH HOẠT ĐỘNG -->
+    <section class="hero-card" aria-label="Việc tiếp theo">
+      <div class="hero-top">
+        <div class="live-badge">
+          <span class="live-dot" aria-hidden="true"></span>
+          <span>Việc tiếp theo</span>
+        </div>
+        <div class="hero-counter" id="hero-counter"><strong>0</strong> / 0</div>
+      </div>
+
+      <div class="hero-body">
+        <div class="hero-info">
+          <div class="hero-time" id="hero-time">--:--</div>
+          <h2 class="hero-title" id="hero-title">Đang tải lịch trình</h2>
+          <p class="hero-desc" id="hero-desc"></p>
+        </div>
+        <button class="hero-cta" id="hero-cta" type="button">Xong ngay</button>
+      </div>
+
+      <div class="progress-rail" aria-hidden="true">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+    </section>
+
+    <!-- THANH TRƯỢT 3 CHẾ ĐỘ XÁM PHẲNG -->
+    <nav class="segmented-shell" aria-label="Chọn chế độ">
+      <div class="segmented-track" id="segmented-track">
+        <div class="segmented-pill" id="segmented-pill"></div>
+        <button class="segmented-btn is-active" type="button" data-tab="weekday">Trong tuần</button>
+        <button class="segmented-btn" type="button" data-tab="weekend">Cuối tuần</button>
+        <button class="segmented-btn" type="button" data-tab="shopeefood">ShopeeFood</button>
+      </div>
+    </nav>
+
+    <!-- KHUNG SLIDE TRƯỢT NGANG MỀM MẠI TRÁI ↔ PHẢI -->
+    <section class="slides-viewport" id="slides-viewport">
+      <div class="slide-track" id="slide-track">
+        <!-- SLIDE 1: TRONG TUẦN -->
+        <div class="slide-panel is-active" data-panel="weekday">
+          <div class="task-list" id="list-weekday"></div>
+        </div>
+
+        <!-- SLIDE 2: CUỐI TUẦN -->
+        <div class="slide-panel" data-panel="weekend">
+          <div class="task-list" id="list-weekend"></div>
+        </div>
+
+        <!-- SLIDE 3: SHOPEEFOOD -->
+        <div class="slide-panel" data-panel="shopeefood">
+          <div class="sf-stack">
+            <div class="sf-totals-grid">
+              <div class="glass-panel">
+                <div class="sf-label">Tổng thu nhập tích lũy</div>
+                <div class="sf-amount-vnd" id="sf-total-vnd">0<span>vnđ</span></div>
+              </div>
+              <div class="glass-panel">
+                <div class="sf-label">Quy đổi USD</div>
+                <div class="sf-amount-usd" id="sf-total-usd">$0.00</div>
+                <div class="sf-rate-note">1$ ≈ 25.400 vnđ</div>
+              </div>
+            </div>
+
+            <div class="glass-panel">
+              <div class="sf-label">Thu nhập hôm nay</div>
+              <div class="sf-form-row">
+                <div class="inline-input-wrap">
+                  <input
+                    class="sf-main-input"
+                    id="sf-main-input"
+                    type="text"
+                    inputmode="decimal"
+                    placeholder="Nhập số tiền"
+                    autocomplete="off"
+                  />
+                  <span class="inline-unit">vnđ</span>
+                </div>
+                <button class="sf-submit-btn" id="sf-main-save" type="button">Lưu</button>
+              </div>
+            </div>
+
+            <div class="glass-panel">
+              <div class="sf-label">Lịch sử đã lưu</div>
+              <div class="sf-history-list" id="sf-history-list"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- MODAL SAO LƯU & TẢI GÓI CÀI ĐẶT IOS PWA -->
+  <div class="modal-backdrop" id="backup-modal" aria-hidden="true">
+    <div class="modal-sheet" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-header">
+        <h3 class="modal-title" id="modal-title">Sao lưu & Cài đặt iOS</h3>
+        <button class="glass-icon-btn" id="btn-close-modal" type="button" aria-label="Đóng">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round">
+            <path d="M18 6 6 18M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+
+      <div class="modal-section">
+        <h4>Gói cài đặt độc lập cho iOS</h4>
+        <p>Tải trọn bộ tệp chạy ngoại tuyến kèm biểu tượng hình tròn cam nền trắng, sau đó kéo thả tệp zip lên Netlify Drop rồi thêm vào Màn hình chính trên Safari.</p>
+        <button class="btn-primary-full" id="btn-download-ios-zip" type="button">Tải gói cài đặt iOS (.zip)</button>
+      </div>
+
+      <div class="modal-section">
+        <h4>Sao lưu & Khôi phục dữ liệu</h4>
+        <p>Dữ liệu tự động lưu bền vững trên thiết bị. Bạn cũng có thể sao chép hoặc dán mã sao lưu JSON khi đổi máy.</p>
+        <div class="modal-row">
+          <button class="btn-secondary" id="btn-copy-json" type="button">Sao chép mã</button>
+          <button class="btn-secondary" id="btn-export-json" type="button">Tải file JSON</button>
+        </div>
+        <textarea class="backup-textarea" id="backup-textarea" placeholder="Dán mã sao lưu JSON vào đây để khôi phục..."></textarea>
+        <div class="modal-row" style="margin-top: 8px;">
+          <button class="btn-secondary" id="btn-restore-json" type="button">Khôi phục từ mã trên</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST THÔNG BÁO -->
+  <div class="toast-pill" id="toast-pill" role="status" aria-live="polite"></div>
+
+  <script>
+    (() => {
+      'use strict';
+
+      /* ============================================================
+         1. DỮ LIỆU LỊCH TRÌNH THỰC TẾ (KHÔNG NGOẶC ĐƠN)
+      ============================================================ */
+      const SCHEDULES = {
+        weekday: [
+          {
+            id: 'wd-wake',
+            time: '07:00',
+            title: 'Thức dậy & khởi động khớp',
+            desc: 'Uống một cốc nước đầy, xoay kỹ cổ chân đầu gối và ăn sáng kèm hộp sữa chua'
+          },
+          {
+            id: 'wd-shopee',
+            time: '08:00',
+            title: 'Chạy ShopeeFood',
+            desc: 'Tận dụng buổi sáng mát mẻ để chạy gọn đơn sáng cùng trưa sớm tới 11:15',
+            isShopee: true
+          },
+          {
+            id: 'wd-lunch',
+            time: '11:15',
+            title: 'Ăn trưa & uống cà phê',
+            desc: 'Tắt app nghỉ ngơi, ăn cơm đủ chất rồi làm ly cà phê lúc 11:45 lấy tỉnh táo'
+          },
+          {
+            id: 'wd-class',
+            time: '12:30',
+            title: 'Ca học cố định buổi chiều',
+            desc: 'Tập trung trên lớp trọn vẹn cho tới lúc tan học lúc 16:40 hoặc 17:30'
+          },
+          {
+            id: 'wd-skate',
+            time: '17:30',
+            title: 'Ra sân trượt ván',
+            desc: 'Tập luyện hết mình và giữ giới nghiêm cứng thu ván đi về đúng 19:30'
+          },
+          {
+            id: 'wd-dinner',
+            time: '20:00',
+            title: 'Tắm rửa & ăn tối',
+            desc: 'Ăn tối đầy đủ kèm hộp sữa chua, thư giãn nghe nhạc hoặc xem lại bài vở'
+          },
+          {
+            id: 'wd-sleep',
+            time: '22:30',
+            title: 'Đặt điện thoại ra xa đi ngủ',
+            desc: 'Ngắt màn hình để chìm vào giấc ngủ sâu trước 23:00'
+          }
+        ],
+        weekend: [
+          {
+            id: 'we-wake',
+            time: '07:30',
+            title: 'Thức dậy & ăn sáng',
+            desc: 'Uống nước mát, khởi động kỹ khớp cổ chân đầu gối và ăn sáng gọn nhẹ'
+          },
+          {
+            id: 'we-shopee',
+            time: '08:30',
+            title: 'Chạy ShopeeFood cuối tuần',
+            desc: 'Khung giờ vàng cuối tuần, chạy gọn thu nhập buổi sáng tới 12:00 trưa',
+            isShopee: true
+          },
+          {
+            id: 'we-lunch',
+            time: '12:00',
+            title: 'Ăn trưa & chợp mắt',
+            desc: 'Về nhà ăn cơm đầy đủ rồi ngủ trưa khoảng ba mươi phút nạp lại năng lượng'
+          },
+          {
+            id: 'we-coffee',
+            time: '13:30',
+            title: 'Cà phê sớm tỉnh táo',
+            desc: 'Uống cà phê trước 14:00 để tối ngủ ngon không bị tồn dư caffeine'
+          },
+          {
+            id: 'we-net',
+            time: '14:30',
+            title: 'Quán net giải trí',
+            desc: 'Thư giãn thoải mái tới đúng 17:00 thì rời máy ra sân'
+          },
+          {
+            id: 'we-skate',
+            time: '17:00',
+            title: 'Ra sân trượt ván',
+            desc: 'Trượt hết mình và giữ đúng kỷ luật thu ván đi về lúc 19:30 tối'
+          },
+          {
+            id: 'we-dinner',
+            time: '20:00',
+            title: 'Ăn tối & nghỉ ngơi',
+            desc: 'Tắm rửa sạch sẽ, ăn tối kèm sữa chua rồi thả lỏng cơ thể'
+          },
+          {
+            id: 'we-sleep',
+            time: '22:30',
+            title: 'Tắt màn hình đi ngủ',
+            desc: 'Đặt điện thoại xa giường và ngủ đúng mốc trước 23:00'
+          }
+        ]
+      };
+
+      const TAB_ORDER = ['weekday', 'weekend', 'shopeefood'];
+      const USD_RATE = 25400;
+      const STORAGE_KEY = 'ky_luat_state_v5';
+      const IDB_NAME = 'KyLuatPersistentDB';
+      const IDB_STORE = 'kv';
+      const DAY_NAMES = ['Chủ Nhật', 'Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ Năm', 'Thứ Sáu', 'Thứ Bảy'];
+
+      /* ============================================================
+         2. TRẠNG THÁI & LƯU TRỮ BỀN VỮNG ĐA LỚP (LOCAL + IDB + NAME)
+      ============================================================ */
+      function getTodayKey() {
+        const now = new Date();
+        const y = now.getFullYear();
+        const m = String(now.getMonth() + 1).padStart(2, '0');
+        const d = String(now.getDate()).padStart(2, '0');
+        return `${y}-${m}-${d}`;
+      }
+
+      function isWeekendToday() {
+        const day = new Date().getDay();
+        return day === 0 || day === 6;
+      }
+
+      function createDefaultState() {
+        return {
+          version: 5,
+          theme: window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light',
+          mantra: 'Chốt ván 19:30, ngủ trước 23:00 — kỷ luật hôm nay trả tự do cho ngày mai.',
+          activeTab: isWeekendToday() ? 'weekend' : 'weekday',
+          completions: {},
+          shopeeIncome: {},
+          updatedAt: Date.now()
+        };
+      }
+
+      let state = createDefaultState();
+      let currentDateKey = getTodayKey();
+      let activeTab = state.activeTab;
+      let lastAnimatedVnd = 0;
+      let toastTimer = null;
+
+      function openIDB() {
+        return new Promise((resolve, reject) => {
+          if (!('indexedDB' in window)) {
+            reject(new Error('No IDB'));
+            return;
+          }
+          const req = indexedDB.open(IDB_NAME, 1);
+          req.onupgradeneeded = () => {
+            const db = req.result;
+            if (!db.objectStoreNames.contains(IDB_STORE)) {
+              db.createObjectStore(IDB_STORE);
+            }
+          };
+          req.onsuccess = () => resolve(req.result);
+          req.onerror = () => reject(req.error);
+        });
+      }
+
+      async function saveToIDB(payload) {
+        try {
+          const db = await openIDB();
+          const tx = db.transaction(IDB_STORE, 'readwrite');
+          tx.objectStore(IDB_STORE).put(payload, STORAGE_KEY);
+        } catch (_) {}
+      }
+
+      async function loadFromIDB() {
+        try {
+          const db = await openIDB();
+          return await new Promise((resolve) => {
+            const tx = db.transaction(IDB_STORE, 'readonly');
+            const req = tx.objectStore(IDB_STORE).get(STORAGE_KEY);
+            req.onsuccess = () => resolve(req.result || null);
+            req.onerror = () => resolve(null);
+          });
+        } catch (_) {
+          return null;
+        }
+      }
+
+      function mergeState(raw) {
+        if (!raw || typeof raw !== 'object') return;
+        const def = createDefaultState();
+        state = {
+          version: 5,
+          theme: raw.theme === 'dark' || raw.theme === 'light' ? raw.theme : def.theme,
+          mantra: typeof raw.mantra === 'string' && raw.mantra.trim() ? raw.mantra : def.mantra,
+          activeTab: TAB_ORDER.includes(raw.activeTab) ? raw.activeTab : def.activeTab,
+          completions: raw.completions && typeof raw.completions === 'object' ? raw.completions : {},
+          shopeeIncome: raw.shopeeIncome && typeof raw.shopeeIncome === 'object' ? raw.shopeeIncome : {},
+          updatedAt: typeof raw.updatedAt === 'number' ? raw.updatedAt : Date.now()
+        };
+        activeTab = state.activeTab;
+      }
+
+      function loadSyncState() {
+        let best = null;
+        // Lớp 1: localStorage
+        try {
+          const ls = localStorage.getItem(STORAGE_KEY);
+          if (ls) {
+            const parsed = JSON.parse(ls);
+            if (parsed && typeof parsed === 'object') best = parsed;
+          }
+        } catch (_) {}
+
+        // Lớp 2: window.name (dự phòng khi môi trường xem trước xóa localStorage)
+        try {
+          if (window.name && window.name.startsWith('KYLUAT_STATE:')) {
+            const parsed = JSON.parse(window.name.slice('KYLUAT_STATE:'.length));
+            if (parsed && (!best || (parsed.updatedAt || 0) > (best.updatedAt || 0))) {
+              best = parsed;
+            }
+          }
+        } catch (_) {}
+
+        if (best) mergeState(best);
+      }
+
+      function persistState() {
+        state.updatedAt = Date.now();
+        state.activeTab = activeTab;
+        const serialized = JSON.stringify(state);
+        try { localStorage.setItem(STORAGE_KEY, serialized); } catch (_) {}
+        try { window.name = 'KYLUAT_STATE:' + serialized; } catch (_) {}
+        saveToIDB(state);
+      }
+
+      /* ============================================================
+         3. TIỆN ÍCH ĐỊNH DẠNG TIỀN TỆ & NGÀY THÁNG
+      ============================================================ */
+      function parseVndInput(rawStr) {
+        if (!rawStr) return NaN;
+        let s = String(rawStr).trim().toLowerCase().replace(/\s+/g, '').replace(/vnđ|vnd|đ|d/g, '');
+        if (!s) return NaN;
+
+        let mult = 1;
+        if (s.endsWith('k')) {
+          mult = 1000;
+          s = s.slice(0, -1);
+        } else if (s.endsWith('tr') || s.endsWith('m')) {
+          mult = 1000000;
+          s = s.replace(/(tr|m)$/, '');
+        }
+
+        if (mult > 1) {
+          s = s.replace(',', '.');
+          const num = parseFloat(s);
+          return Number.isFinite(num) && num >= 0 ? Math.round(num * mult) : NaN;
+        }
+
+        // Loại bỏ dấu phân tách hàng nghìn
+        const digits = s.replace(/[.,]/g, '');
+        if (!/^\d+$/.test(digits)) return NaN;
+        const val = parseInt(digits, 10);
+        // Nếu người dùng nhập số nhỏ như 150 hoặc 220, tự hiểu theo ngữ cảnh nếu >= 1000 giữ nguyên
+        return Number.isFinite(val) ? val : NaN;
+      }
+
+      function formatVnd(amount) {
+        return Math.round(amount || 0).toLocaleString('vi-VN');
+      }
+
+      function formatUsd(vndAmount) {
+        const usd = (vndAmount || 0) / USD_RATE;
+        return '$' + usd.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      }
+
+      function formatDateDisplay(key) {
+        const parts = key.split('-');
+        if (parts.length !== 3) return key;
+        return `${parts[2]}/${parts[1]}/${parts[0]}`;
+      }
+
+      function getNowTimeLabel() {
+        const d = new Date();
+        return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+      }
+
+      function getTodayMap(mode) {
+        const key = `${currentDateKey}:${mode}`;
+        if (!state.completions[key]) state.completions[key] = {};
+        return state.completions[key];
+      }
+
+      function getCurrentScheduleMode() {
+        if (activeTab === 'weekday' || activeTab === 'weekend') return activeTab;
+        return isWeekendToday() ? 'weekend' : 'weekday';
+      }
+
+      function showToast(msg) {
+        const el = document.getElementById('toast-pill');
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.add('is-visible');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          el.classList.remove('is-visible');
+        }, 2300);
+      }
+
+      /* ============================================================
+         4. BIỂU TƯỢNG ỨNG DỤNG (HÌNH TRÒN CAM TRONG KHUNG VUÔNG TRẮNG)
+      ============================================================ */
+      function renderIconCanvas(size) {
+        const canvas = document.createElement('canvas');
+        canvas.width = size;
+        canvas.height = size;
+        const ctx = canvas.getContext('2d');
+
+        // Khung vuông bo góc màu trắng thuần
+        const r = Math.round(size * 0.225);
+        ctx.fillStyle = '#FFFFFF';
+        ctx.beginPath();
+        ctx.moveTo(r, 0);
+        ctx.lineTo(size - r, 0);
+        ctx.quadraticCurveTo(size, 0, size, r);
+        ctx.lineTo(size, size - r);
+        ctx.quadraticCurveTo(size, size, size - r, size);
+        ctx.lineTo(r, size);
+        ctx.quadraticCurveTo(0, size, 0, size - r);
+        ctx.lineTo(0, r);
+        ctx.quadraticCurveTo(0, 0, r, 0);
+        ctx.closePath();
+        ctx.fill();
+
+        // Hình tròn màu cam phẳng không hiệu ứng
+        ctx.fillStyle = '#FF6600';
+        ctx.beginPath();
+        ctx.arc(size / 2, size / 2, size * 0.30, 0, Math.PI * 2);
+        ctx.fill();
+
+        return canvas;
+      }
+
+      function attachAppIcons() {
+        try {
+          const icon180 = renderIconCanvas(180).toDataURL('image/png');
+          const icon64 = renderIconCanvas(64).toDataURL('image/png');
+
+          let fav = document.querySelector('link[rel="icon"]');
+          if (!fav) {
+            fav = document.createElement('link');
+            fav.rel = 'icon';
+            document.head.appendChild(fav);
+          }
+          fav.href = icon64;
+
+          let appleIcon = document.querySelector('link[rel="apple-touch-icon"]');
+          if (!appleIcon) {
+            appleIcon = document.createElement('link');
+            appleIcon.rel = 'apple-touch-icon';
+            document.head.appendChild(appleIcon);
+          }
+          appleIcon.href = icon180;
+        } catch (_) {}
+      }
+
+      /* ============================================================
+         5. RENDER GIAO DIỆN: THEME, HEADER, HERO, DANH SÁCH, SHOPEEFOOD
+      ============================================================ */
+      function applyTheme() {
+        const isDark = state.theme === 'dark';
+        document.documentElement.classList.toggle('dark', isDark);
+        const meta = document.getElementById('meta-theme-color');
+        if (meta) meta.setAttribute('content', isDark ? '#0B0C0F' : '#EEF0F4');
+
+        const btn = document.getElementById('btn-theme');
+        if (btn) {
+          btn.innerHTML = isDark
+            ? `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2m-7.07-17.07 1.41 1.41m11.32 11.32 1.41 1.41M2 12h2M20 12h2m-15.66 5.66-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg>`
+            : `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"></path></svg>`;
+        }
+      }
+
+      function renderHeader() {
+        const now = new Date();
+        const dayEl = document.getElementById('header-day-name');
+        const dateEl = document.getElementById('header-date-str');
+
+        const mode = getCurrentScheduleMode();
+        const tasks = SCHEDULES[mode];
+        const map = getTodayMap(mode);
+        const doneCount = tasks.filter((t) => Boolean(map[t.id])).length;
+        const isAllDone = tasks.length > 0 && doneCount === tasks.length;
+
+        if (dayEl) {
+          dayEl.textContent = DAY_NAMES[now.getDay()];
+          dayEl.classList.toggle('is-completed', isAllDone);
+        }
+        if (dateEl) {
+          dateEl.textContent = `${String(now.getDate()).padStart(2, '0')}/${String(now.getMonth() + 1).padStart(2, '0')}`;
+        }
+
+        const mantraEl = document.getElementById('mantra-display');
+        if (mantraEl) {
+          mantraEl.textContent = state.mantra;
+        }
+      }
+
+      function renderHero() {
+        const mode = getCurrentScheduleMode();
+        const tasks = SCHEDULES[mode];
+        const map = getTodayMap(mode);
+        const doneCount = tasks.filter((t) => Boolean(map[t.id])).length;
+        const nextTask = tasks.find((t) => !map[t.id]) || null;
+
+        const counterEl = document.getElementById('hero-counter');
+        const timeEl = document.getElementById('hero-time');
+        const titleEl = document.getElementById('hero-title');
+        const descEl = document.getElementById('hero-desc');
+        const ctaEl = document.getElementById('hero-cta');
+        const fillEl = document.getElementById('progress-fill');
+
+        if (counterEl) {
+          counterEl.innerHTML = `<strong>${doneCount}</strong> / ${tasks.length}`;
+        }
+
+        const pct = tasks.length ? Math.round((doneCount / tasks.length) * 100) : 0;
+        if (fillEl) {
+          fillEl.style.width = `${pct}%`;
+        }
+
+        if (nextTask) {
+          timeEl.textContent = nextTask.time;
+          titleEl.textContent = nextTask.title;
+          descEl.textContent = nextTask.desc;
+          ctaEl.textContent = 'Xong ngay';
+          ctaEl.classList.remove('is-finished');
+          ctaEl.dataset.taskId = nextTask.id;
+          ctaEl.dataset.taskMode = mode;
+        } else {
+          timeEl.textContent = 'Trọn vẹn hôm nay';
+          titleEl.textContent = 'Bạn đã giữ trọn kỷ luật cả ngày';
+          descEl.textContent = 'Nghỉ ngơi thật sâu để sáng mai tiếp tục giữ nhịp.';
+          ctaEl.textContent = 'Hoàn tất';
+          ctaEl.classList.add('is-finished');
+          ctaEl.dataset.taskId = '';
+          ctaEl.dataset.taskMode = mode;
+        }
+      }
+
+      function buildBubblesHtml() {
+        const bubbles = [
+          { left: '12%', size: 5, dur: '2.6s', delay: '0.1s', drift: '4px' },
+          { left: '24%', size: 7, dur: '3.2s', delay: '0.7s', drift: '-5px' },
+          { left: '38%', size: 4, dur: '2.4s', delay: '0.3s', drift: '6px' },
+          { left: '51%', size: 6, dur: '3.0s', delay: '1.1s', drift: '-4px' },
+          { left: '64%', size: 5, dur: '2.7s', delay: '0.5s', drift: '5px' },
+          { left: '76%', size: 7, dur: '3.4s', delay: '0.9s', drift: '-6px' },
+          { left: '86%', size: 4, dur: '2.5s', delay: '0.2s', drift: '3px' },
+          { left: '44%', size: 5, dur: '3.1s', delay: '1.4s', drift: '-3px' }
+        ];
+        return bubbles
+          .map(
+            (b) =>
+              `<span class="beer-bubble" style="left:${b.left};width:${b.size}px;height:${b.size}px;--dur:${b.dur};--delay:${b.delay};--drift:${b.drift};"></span>`
+          )
+          .join('');
+      }
+
+      function renderTaskList(mode) {
+        const container = document.getElementById(`list-${mode}`);
+        if (!container) return;
+
+        const tasks = SCHEDULES[mode];
+        const map = getTodayMap(mode);
+        const todayVnd = state.shopeeIncome[currentDateKey] || 0;
+
+        container.innerHTML = tasks
+          .map((task) => {
+            const stamp = map[task.id] || '';
+            const isDone = Boolean(stamp);
+
+            const shopeeHtml = task.isShopee
+              ? `
+                <div class="inline-income-box" data-stop-toggle="true">
+                  <div class="inline-input-wrap">
+                    <input
+                      class="inline-income-input"
+                      type="text"
+                      inputmode="decimal"
+                      data-shopee-inline="true"
+                      placeholder="Thu nhập hôm nay"
+                      value="${todayVnd > 0 ? formatVnd(todayVnd) : ''}"
+                      autocomplete="off"
+                    />
+                    <span class="inline-unit">vnđ</span>
+                  </div>
+                  <button class="inline-save-btn" type="button" data-shopee-save="true">Lưu</button>
+                </div>
+              `
+              : '';
+
+            return `
+              <article class="task-card${isDone ? ' is-done' : ''}" data-mode="${mode}" data-id="${task.id}" role="button" tabindex="0" aria-pressed="${isDone}">
+                <div class="beer-layer" aria-hidden="true">
+                  <div class="beer-liquid">
+                    <div class="beer-wave"></div>
+                    <div class="beer-wave wave-2"></div>
+                    ${buildBubblesHtml()}
+                  </div>
+                </div>
+                <div class="task-content">
+                  <div class="task-head">
+                    <span class="task-time">${task.time}</span>
+                    <span class="task-stamp">${stamp ? 'Đã xong ' + stamp : ''}</span>
+                  </div>
+                  <h3 class="task-title">${task.title}</h3>
+                  <p class="task-desc">${task.desc}</p>
+                  ${shopeeHtml}
+                </div>
+              </article>
+            `;
+          })
+          .join('');
+      }
+
+      /* Toggle trực tiếp trên phần tử DOM để hiệu ứng rót cam 1.45s không bao giờ bị ngắt hay biến mất */
+      function toggleTask(mode, taskId) {
+        const map = getTodayMap(mode);
+        const wasDone = Boolean(map[taskId]);
+
+        if (wasDone) {
+          delete map[taskId];
+        } else {
+          map[taskId] = getNowTimeLabel();
+        }
+
+        const card = document.querySelector(`.task-card[data-mode="${mode}"][data-id="${taskId}"]`);
+        if (card) {
+          const isNowDone = !wasDone;
+          card.classList.toggle('is-done', isNowDone);
+          card.setAttribute('aria-pressed', String(isNowDone));
+          const stampEl = card.querySelector('.task-stamp');
+          if (stampEl) {
+            stampEl.textContent = isNowDone ? 'Đã xong ' + map[taskId] : '';
+          }
+        }
+
+        persistState();
+        renderHeader();
+        renderHero();
+
+        // Kiểm tra hoàn thành toàn bộ ngày
+        const tasks = SCHEDULES[mode];
+        const doneCount = tasks.filter((t) => Boolean(map[t.id])).length;
+        if (!wasDone && doneCount === tasks.length) {
+          showToast('Tuyệt vời! Bạn đã hoàn thành trọn vẹn hôm nay.');
+        }
+      }
+
+      /* ============================================================
+         6. SHOPEEFOOD — TỔNG VNĐ, QUY ĐỔI USD ($) & LỊCH SỬ
+      ============================================================ */
+      function animateTotalNumbers(targetVnd) {
+        const vndEl = document.getElementById('sf-total-vnd');
+        const usdEl = document.getElementById('sf-total-usd');
+        if (!vndEl || !usdEl) return;
+
+        const start = lastAnimatedVnd;
+        const diff = targetVnd - start;
+        if (diff === 0) {
+          vndEl.innerHTML = `${formatVnd(targetVnd)}<span>vnđ</span>`;
+          usdEl.textContent = formatUsd(targetVnd);
+          return;
+        }
+
+        const duration = 520;
+        const startTime = performance.now();
+
+        const step = (now) => {
+          const t = Math.min(1, (now - startTime) / duration);
+          const eased = 1 - Math.pow(1 - t, 3);
+          const current = Math.round(start + diff * eased);
+          vndEl.innerHTML = `${formatVnd(current)}<span>vnđ</span>`;
+          usdEl.textContent = formatUsd(current);
+          if (t < 1) {
+            requestAnimationFrame(step);
+          } else {
+            lastAnimatedVnd = targetVnd;
+          }
+        };
+        requestAnimationFrame(step);
+      }
+
+      function renderShopeeFood(animate = true) {
+        const entries = Object.entries(state.shopeeIncome)
+          .filter(([, v]) => Number.isFinite(v) && v > 0)
+          .sort((a, b) => b[0].localeCompare(a[0]));
+
+        const total = entries.reduce((sum, [, val]) => sum + val, 0);
+
+        if (animate) {
+          animateTotalNumbers(total);
+        } else {
+          lastAnimatedVnd = total;
+          const vndEl = document.getElementById('sf-total-vnd');
+          const usdEl = document.getElementById('sf-total-usd');
+          if (vndEl) vndEl.innerHTML = `${formatVnd(total)}<span>vnđ</span>`;
+          if (usdEl) usdEl.textContent = formatUsd(total);
+        }
+
+        const todayVal = state.shopeeIncome[currentDateKey] || 0;
+        const mainInput = document.getElementById('sf-main-input');
+        if (mainInput && document.activeElement !== mainInput) {
+          mainInput.value = todayVal > 0 ? formatVnd(todayVal) : '';
+        }
+
+        document.querySelectorAll('[data-shopee-inline="true"]').forEach((inp) => {
+          if (document.activeElement !== inp) {
+            inp.value = todayVal > 0 ? formatVnd(todayVal) : '';
+          }
+        });
+
+        const histEl = document.getElementById('sf-history-list');
+        if (!histEl) return;
+
+        if (entries.length === 0) {
+          histEl.innerHTML = `<p class="sf-empty">Chưa có ngày nào được ghi nhận.</p>`;
+        } else {
+          histEl.innerHTML = entries
+            .map(
+              ([dateKey, val]) => `
+                <div class="sf-history-item">
+                  <span class="sf-hist-date">${dateKey === currentDateKey ? 'Hôm nay • ' : ''}${formatDateDisplay(dateKey)}</span>
+                  <div class="sf-hist-right">
+                    <span class="sf-hist-val">${formatVnd(val)} vnđ</span>
+                    <button class="sf-hist-del" type="button" data-del-income="${dateKey}" aria-label="Xóa ngày này" title="Xóa">
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                        <path d="M18 6 6 18M6 6l12 12"></path>
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+              `
+            )
+            .join('');
+        }
+
+        updateViewportHeight();
+      }
+
+      function saveTodayIncome(rawValue) {
+        const parsed = parseVndInput(rawValue);
+        if (Number.isNaN(parsed)) {
+          showToast('Vui lòng nhập số tiền hợp lệ');
+          return;
+        }
+
+        if (parsed === 0) {
+          delete state.shopeeIncome[currentDateKey];
+          showToast('Đã xóa số tiền hôm nay');
+        } else {
+          state.shopeeIncome[currentDateKey] = parsed;
+          showToast(`Đã lưu ${formatVnd(parsed)} vnđ hôm nay`);
+        }
+
+        persistState();
+        renderShopeeFood(true);
+      }
+
+      /* ============================================================
+         7. THANH TRƯỢT & CHUYỂN SLIDE MỀM MẠI TRÁI ↔ PHẢI
+            (Bấm trực tiếp, kéo thanh trượt và vuốt ngang đều hoạt động trơn tru)
+      ============================================================ */
+      const trackEl = document.getElementById('segmented-track');
+      const pillEl = document.getElementById('segmented-pill');
+      const viewportEl = document.getElementById('slides-viewport');
+      const slideTrackEl = document.getElementById('slide-track');
+
+      let suppressClickUntil = 0;
+
+      function getPillMetrics() {
+        const trackW = trackEl.clientWidth;
+        const innerW = Math.max(0, trackW - 10);
+        const slotW = innerW / TAB_ORDER.length;
+        return { innerW, slotW, maxX: Math.max(1, innerW - slotW) };
+      }
+
+      function syncTabClasses(tabKey) {
+        trackEl.querySelectorAll('.segmented-btn').forEach((btn) => {
+          btn.classList.toggle('is-active', btn.dataset.tab === tabKey);
+        });
+        viewportEl.querySelectorAll('.slide-panel').forEach((panel) => {
+          panel.classList.toggle('is-active', panel.dataset.panel === tabKey);
+        });
+      }
+
+      function updateViewportHeight() {
+        if (!viewportEl) return;
+        const activePanel = viewportEl.querySelector(`.slide-panel[data-panel="${activeTab}"]`);
+        if (activePanel) {
+          viewportEl.style.height = `${activePanel.offsetHeight}px`;
+        }
+      }
+
+      function positionSliderAndSlides(idx, animate = true) {
+        const { slotW } = getPillMetrics();
+        const x = idx * slotW;
+
+        if (!animate) {
+          pillEl.classList.add('no-anim');
+          slideTrackEl.classList.add('no-anim');
+        }
+
+        pillEl.style.width = `${slotW}px`;
+        pillEl.style.transform = `translate3d(${x}px, 0, 0)`;
+        slideTrackEl.style.transform = `translate3d(${-idx * 100}%, 0, 0)`;
+
+        if (!animate) {
+          void pillEl.offsetWidth;
+          pillEl.classList.remove('no-anim');
+          slideTrackEl.classList.remove('no-anim');
+        }
+      }
+
+      function switchTab(tabKey, animate = true) {
+        const idx = TAB_ORDER.indexOf(tabKey);
+        if (idx === -1) return;
+
+        activeTab = tabKey;
+        syncTabClasses(tabKey);
+        positionSliderAndSlides(idx, animate);
+        updateViewportHeight();
+        renderHeader();
+        renderHero();
+        persistState();
+      }
+
+      function setupSliderAndSwipe() {
+        // 1. Nhấp trực tiếp vào từng nút trên thanh trượt
+        trackEl.querySelectorAll('.segmented-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            if (Date.now() < suppressClickUntil) return;
+            switchTab(btn.dataset.tab, true);
+          });
+        });
+
+        // 2. Kéo trực tiếp trên thanh trượt (KHÔNG dùng setPointerCapture để không bao giờ chặn click)
+        let pointerDown = false;
+        let activePointerId = null;
+        let startX = 0;
+        let moved = false;
+        let dragProgress = TAB_ORDER.indexOf(activeTab);
+
+        trackEl.addEventListener('pointerdown', (e) => {
+          if (e.pointerType === 'mouse' && e.button !== 0) return;
+          pointerDown = true;
+          activePointerId = e.pointerId;
+          startX = e.clientX;
+          moved = false;
+          dragProgress = TAB_ORDER.indexOf(activeTab);
+        });
+
+        window.addEventListener('pointermove', (e) => {
+          if (!pointerDown || e.pointerId !== activePointerId) return;
+          const dx = e.clientX - startX;
+
+          if (!moved && Math.abs(dx) > 8) {
+            moved = true;
+            pillEl.classList.add('is-dragging');
+            slideTrackEl.classList.add('is-dragging');
+          }
+          if (!moved) return;
+
+          const rect = trackEl.getBoundingClientRect();
+          const { slotW, maxX } = getPillMetrics();
+          const rawX = e.clientX - rect.left - 5 - slotW / 2;
+          const clampedX = Math.max(0, Math.min(maxX, rawX));
+
+          dragProgress = (clampedX / maxX) * (TAB_ORDER.length - 1);
+          pillEl.style.transform = `translate3d(${clampedX}px, 0, 0)`;
+          slideTrackEl.style.transform = `translate3d(${-dragProgress * 100}%, 0, 0)`;
+
+          const nearestIdx = Math.max(0, Math.min(TAB_ORDER.length - 1, Math.round(dragProgress)));
+          syncTabClasses(TAB_ORDER[nearestIdx]);
+        });
+
+        const endTrackDrag = (e) => {
+          if (!pointerDown) return;
+          if (e && activePointerId !== null && e.pointerId !== activePointerId) return;
+
+          const wasMoved = moved;
+          pointerDown = false;
+          moved = false;
+          activePointerId = null;
+
+          if (wasMoved) {
+            pillEl.classList.remove('is-dragging');
+            slideTrackEl.classList.remove('is-dragging');
+            void pillEl.offsetWidth;
+            suppressClickUntil = Date.now() + 250;
+            const targetIdx = Math.max(0, Math.min(TAB_ORDER.length - 1, Math.round(dragProgress)));
+            switchTab(TAB_ORDER[targetIdx], true);
+          }
+        };
+
+        window.addEventListener('pointerup', endTrackDrag);
+        window.addEventListener('pointercancel', endTrackDrag);
+
+        // 3. Vuốt ngang trên vùng nội dung slide (trên điện thoại & cảm ứng)
+        let touchStartX = 0;
+        let touchStartY = 0;
+        let touchStartTime = 0;
+        let touchBaseIdx = 0;
+        let swipeLock = null;
+        let lastDx = 0;
+
+        viewportEl.addEventListener(
+          'touchstart',
+          (e) => {
+            if (e.touches.length !== 1) return;
+            if (e.target && e.target.closest('input, textarea, button')) return;
+            touchStartX = e.touches[0].clientX;
+            touchStartY = e.touches[0].clientY;
+            touchStartTime = Date.now();
+            touchBaseIdx = TAB_ORDER.indexOf(activeTab);
+            swipeLock = null;
+            lastDx = 0;
+          },
+          { passive: true }
+        );
+
+        viewportEl.addEventListener(
+          'touchmove',
+          (e) => {
+            if (!touchStartX || e.touches.length !== 1) return;
+            const dx = e.touches[0].clientX - touchStartX;
+            const dy = e.touches[0].clientY - touchStartY;
+
+            if (!swipeLock) {
+              if (Math.abs(dx) > 12 && Math.abs(dx) > Math.abs(dy) * 1.25) {
+                swipeLock = 'h';
+                pillEl.classList.add('is-dragging');
+                slideTrackEl.classList.add('is-dragging');
+              } else if (Math.abs(dy) > 12) {
+                swipeLock = 'v';
+              }
+            }
+
+            if (swipeLock !== 'h') return;
+
+            lastDx = dx;
+            const vw = viewportEl.clientWidth || 1;
+            let progress = touchBaseIdx - dx / vw;
+
+            // Hiệu ứng đàn hồi nhẹ ở 2 đầu
+            if (progress < 0) progress *= 0.28;
+            if (progress > TAB_ORDER.length - 1) {
+              progress = TAB_ORDER.length - 1 + (progress - (TAB_ORDER.length - 1)) * 0.28;
+            }
+
+            const { maxX } = getPillMetrics();
+            const pillProgress = Math.max(0, Math.min(TAB_ORDER.length - 1, progress));
+            const pillX = (pillProgress / (TAB_ORDER.length - 1)) * maxX;
+
+            pillEl.style.transform = `translate3d(${pillX}px, 0, 0)`;
+            slideTrackEl.style.transform = `translate3d(${-progress * 100}%, 0, 0)`;
+            syncTabClasses(TAB_ORDER[Math.round(pillProgress)]);
+          },
+          { passive: true }
+        );
+
+        const finishTouchSwipe = () => {
+          if (swipeLock === 'h') {
+            const elapsed = Date.now() - touchStartTime;
+            const vw = viewportEl.clientWidth || 1;
+            let targetIdx = touchBaseIdx;
+
+            if (lastDx < -vw * 0.22 || (lastDx < -38 && elapsed < 260)) {
+              targetIdx = Math.min(TAB_ORDER.length - 1, touchBaseIdx + 1);
+            } else if (lastDx > vw * 0.22 || (lastDx > 38 && elapsed < 260)) {
+              targetIdx = Math.max(0, touchBaseIdx - 1);
+            }
+
+            pillEl.classList.remove('is-dragging');
+            slideTrackEl.classList.remove('is-dragging');
+            void slideTrackEl.offsetWidth;
+            switchTab(TAB_ORDER[targetIdx], true);
+          }
+          touchStartX = 0;
+          swipeLock = null;
+          lastDx = 0;
+        };
+
+        viewportEl.addEventListener('touchend', finishTouchSwipe, { passive: true });
+        viewportEl.addEventListener('touchcancel', finishTouchSwipe, { passive: true });
+      }
+
+      /* ============================================================
+         8. ĐÓNG GÓI GÓI CÀI ĐẶT IOS PWA (.ZIP THUẦN JS)
+      ============================================================ */
+      const CRC_TABLE = (() => {
+        const t = new Uint32Array(256);
+        for (let n = 0; n < 256; n++) {
+          let c = n;
+          for (let k = 0; k < 8; k++) {
+            c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1;
+          }
+          t[n] = c >>> 0;
+        }
+        return t;
+      })();
+
+      function crc32(bytes) {
+        let crc = 0xffffffff;
+        for (let i = 0; i < bytes.length; i++) {
+          crc = CRC_TABLE[(crc ^ bytes[i]) & 0xff] ^ (crc >>> 8);
+        }
+        return (crc ^ 0xffffffff) >>> 0;
+      }
+
+      function buildZipBlob(files) {
+        const encoder = new TextEncoder();
+        const localParts = [];
+        const centralParts = [];
+        let offset = 0;
+
+        files.forEach((f) => {
+          const nameBytes = encoder.encode(f.name);
+          const dataBytes = f.data instanceof Uint8Array ? f.data : encoder.encode(f.data);
+          const crc = crc32(dataBytes);
+          const size = dataBytes.length;
+
+          const localHeader = new Uint8Array(30 + nameBytes.length);
+          const lv = new DataView(localHeader.buffer);
+          lv.setUint32(0, 0x04034b50, true);
+          lv.setUint16(4, 20, true);
+          lv.setUint16(6, 0x0800, true);
+          lv.setUint16(8, 0, true);
+          lv.setUint16(10, 0, true);
+          lv.setUint16(12, 0, true);
+          lv.setUint32(14, crc, true);
+          lv.setUint32(18, size, true);
+          lv.setUint32(22, size, true);
+          lv.setUint16(26, nameBytes.length, true);
+          lv.setUint16(28, 0, true);
+          localHeader.set(nameBytes, 30);
+
+          localParts.push(localHeader, dataBytes);
+
+          const centralHeader = new Uint8Array(46 + nameBytes.length);
+          const cv = new DataView(centralHeader.buffer);
+          cv.setUint32(0, 0x02014b50, true);
+          cv.setUint16(4, 20, true);
+          cv.setUint16(6, 20, true);
+          cv.setUint16(8, 0x0800, true);
+          cv.setUint16(10, 0, true);
+          cv.setUint16(12, 0, true);
+          cv.setUint16(14, 0, true);
+          cv.setUint32(16, crc, true);
+          cv.setUint32(20, size, true);
+          cv.setUint32(24, size, true);
+          cv.setUint16(28, nameBytes.length, true);
+          cv.setUint16(30, 0, true);
+          cv.setUint16(32, 0, true);
+          cv.setUint16(34, 0, true);
+          cv.setUint16(36, 0, true);
+          cv.setUint32(38, 0, true);
+          cv.setUint32(42, offset, true);
+          centralHeader.set(nameBytes, 46);
+
+          centralParts.push(centralHeader);
+          offset += localHeader.length + size;
+        });
+
+        const centralSize = centralParts.reduce((s, p) => s + p.length, 0);
+        const eocd = new Uint8Array(22);
+        const ev = new DataView(eocd.buffer);
+        ev.setUint32(0, 0x06054b50, true);
+        ev.setUint16(4, 0, true);
+        ev.setUint16(6, 0, true);
+        ev.setUint16(8, files.length, true);
+        ev.setUint16(10, files.length, true);
+        ev.setUint32(12, centralSize, true);
+        ev.setUint32(16, offset, true);
+        ev.setUint16(20, 0, true);
+
+        return new Blob([...localParts, ...centralParts, eocd], { type: 'application/zip' });
+      }
+
+      function canvasToPngBytes(size) {
+        const dataUrl = renderIconCanvas(size).toDataURL('image/png');
+        const b64 = dataUrl.split(',')[1];
+        const bin = atob(b64);
+        const bytes = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        return bytes;
+      }
+
+      function downloadIosPwaZip() {
+        try {
+          const manifestJson = JSON.stringify(
+            {
+              name: 'Kỷ Luật',
+              short_name: 'Kỷ Luật',
+              start_url: './index.html',
+              display: 'standalone',
+              background_color: '#EEF0F4',
+              theme_color: '#FF6600',
+              icons: [
+                { src: './icon-180.png', sizes: '180x180', type: 'image/png' },
+                { src: './icon-192.png', sizes: '192x192', type: 'image/png' },
+                { src: './icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any maskable' }
+              ]
+            },
+            null,
+            2
+          );
+
+          const swJs = `
+const CACHE_NAME = 'ky-luat-pwa-v1';
+const ASSETS = ['./', './index.html', './manifest.json', './icon-180.png', './icon-192.png', './icon-512.png'];
+
+self.addEventListener('install', (e) => {
+  e.waitUntil(caches.open(CACHE_NAME).then((c) => c.addAll(ASSETS)).then(() => self.skipWaiting()));
+});
+
+self.addEventListener('activate', (e) => {
+  e.waitUntil(
+    caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))).then(() => self.clients.claim())
+  );
+});
+
+self.addEventListener('fetch', (e) => {
+  if (e.request.method !== 'GET') return;
+  e.respondWith(
+    caches.match(e.request).then((cached) => cached || fetch(e.request).then((res) => {
+      if (res && res.status === 200 && res.type === 'basic') {
+        const copy = res.clone();
+        caches.open(CACHE_NAME).then((c) => c.put(e.request, copy));
+      }
+      return res;
+    }).catch(() => cached))
+  );
+});
+`.trim();
+
+          // Dựng bản index.html sạch có gắn manifest + Service Worker
+          const docClone = document.documentElement.cloneNode(true);
+          const head = docClone.querySelector('head');
+          const mLink = document.createElement('link');
+          mLink.rel = 'manifest';
+          mLink.href = './manifest.json';
+          head.appendChild(mLink);
+
+          const existingApple = head.querySelector('link[rel="apple-touch-icon"]');
+          if (existingApple) existingApple.href = './icon-180.png';
+
+          const swReg = document.createElement('script');
+          swReg.textContent = `if('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.register('./sw.js').catch(()=>{});});}`;
+          docClone.querySelector('body').appendChild(swReg);
+
+          const indexHtml = '<!DOCTYPE html>\n' + docClone.outerHTML;
+
+          const zipBlob = buildZipBlob([
+            { name: 'index.html', data: indexHtml },
+            { name: 'manifest.json', data: manifestJson },
+            { name: 'sw.js', data: swJs },
+            { name: 'icon-180.png', data: canvasToPngBytes(180) },
+            { name: 'icon-192.png', data: canvasToPngBytes(192) },
+            { name: 'icon-512.png', data: canvasToPngBytes(512) }
+          ]);
+
+          const url = URL.createObjectURL(zipBlob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = 'ky-luat-ios-pwa.zip';
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 4000);
+          showToast('Đã tải gói cài đặt iOS (.zip)');
+        } catch (err) {
+          showToast('Không thể tạo gói cài đặt lúc này');
+        }
+      }
+
+      /* ============================================================
+         9. GẮN TOÀN BỘ SỰ KIỆN TƯƠNG TÁC
+      ============================================================ */
+      function bindEvents() {
+        // Đổi sáng / tối
+        document.getElementById('btn-theme').addEventListener('click', () => {
+          state.theme = state.theme === 'dark' ? 'light' : 'dark';
+          applyTheme();
+          persistState();
+        });
+
+        // Chỉnh sửa trực tiếp dòng tự nhắc dưới tiêu đề
+        const mantraWrap = document.getElementById('mantra-wrap');
+        mantraWrap.addEventListener('click', (e) => {
+          if (e.target.id !== 'mantra-display') return;
+          const inp = document.createElement('input');
+          inp.type = 'text';
+          inp.className = 'mantra-input';
+          inp.value = state.mantra;
+          inp.maxLength = 140;
+
+          const commit = () => {
+            const val = inp.value.trim();
+            if (val) state.mantra = val;
+            persistState();
+            mantraWrap.innerHTML = `<p class="mantra-display" id="mantra-display" title="Chạm để sửa dòng tự nhắc"></p>`;
+            document.getElementById('mantra-display').textContent = state.mantra;
+          };
+
+          inp.addEventListener('blur', commit);
+          inp.addEventListener('keydown', (ev) => {
+            if (ev.key === 'Enter') inp.blur();
+            if (ev.key === 'Escape') {
+              inp.value = state.mantra;
+              inp.blur();
+            }
+          });
+
+          mantraWrap.innerHTML = '';
+          mantraWrap.appendChild(inp);
+          inp.focus();
+          inp.select();
+        });
+
+        // Nút 1 chạm "Xong ngay" trên thẻ Việc tiếp theo
+        document.getElementById('hero-cta').addEventListener('click', (e) => {
+          const id = e.currentTarget.dataset.taskId;
+          const mode = e.currentTarget.dataset.taskMode;
+          if (id && mode) {
+            toggleTask(mode, id);
+          } else {
+            showToast('Bạn đã hoàn thành toàn bộ lịch hôm nay');
+          }
+        });
+
+        // Tương tác trên danh sách thẻ mục (rất mượt, không ảnh hưởng ô nhập tiền ShopeeFood)
+        ['weekday', 'weekend'].forEach((mode) => {
+          const listEl = document.getElementById(`list-${mode}`);
+          if (!listEl) return;
+
+          listEl.addEventListener('click', (e) => {
+            // Lưu thu nhập ngay trong thẻ ShopeeFood
+            const saveBtn = e.target.closest('[data-shopee-save="true"]');
+            if (saveBtn) {
+              e.stopPropagation();
+              const box = saveBtn.closest('.inline-income-box');
+              const inp = box ? box.querySelector('[data-shopee-inline="true"]') : null;
+              if (inp) saveTodayIncome(inp.value);
+              return;
+            }
+
+            // Không tích thẻ nếu bấm vào vùng nhập liệu
+            if (e.target.closest('[data-stop-toggle="true"]')) {
+              return;
+            }
+
+            const card = e.target.closest('.task-card');
+            if (!card) return;
+            toggleTask(card.dataset.mode, card.dataset.id);
+          });
+
+          listEl.addEventListener('keydown', (e) => {
+            if (e.target.matches('[data-shopee-inline="true"]') && e.key === 'Enter') {
+              e.preventDefault();
+              saveTodayIncome(e.target.value);
+              return;
+            }
+            if ((e.key === 'Enter' || e.key === ' ') && e.target.classList.contains('task-card')) {
+              e.preventDefault();
+              toggleTask(e.target.dataset.mode, e.target.dataset.id);
+            }
+          });
+        });
+
+        // Tab ShopeeFood
+        const sfMainInput = document.getElementById('sf-main-input');
+        document.getElementById('sf-main-save').addEventListener('click', () => {
+          saveTodayIncome(sfMainInput.value);
+        });
+        sfMainInput.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') saveTodayIncome(sfMainInput.value);
+        });
+
+        document.getElementById('sf-history-list').addEventListener('click', (e) => {
+          const delBtn = e.target.closest('[data-del-income]');
+          if (!delBtn) return;
+          const dateKey = delBtn.dataset.delIncome;
+          delete state.shopeeIncome[dateKey];
+          persistState();
+          renderShopeeFood(true);
+          showToast('Đã xóa mục thu nhập');
+        });
+
+        // Modal Sao lưu & Gói cài đặt iOS
+        const modal = document.getElementById('backup-modal');
+        const openModal = () => {
+          modal.classList.add('is-open');
+          modal.setAttribute('aria-hidden', 'false');
+        };
+        const closeModal = () => {
+          modal.classList.remove('is-open');
+          modal.setAttribute('aria-hidden', 'true');
+        };
+
+        document.getElementById('btn-backup').addEventListener('click', openModal);
+        document.getElementById('btn-close-modal').addEventListener('click', closeModal);
+        modal.addEventListener('click', (e) => {
+          if (e.target === modal) closeModal();
+        });
+
+        document.getElementById('btn-download-ios-zip').addEventListener('click', downloadIosPwaZip);
+
+        document.getElementById('btn-copy-json').addEventListener('click', () => {
+          const ta = document.getElementById('backup-textarea');
+          ta.value = JSON.stringify(state);
+          ta.select();
+          try {
+            document.execCommand('copy');
+            showToast('Đã sao chép mã sao lưu');
+          } catch (_) {
+            showToast('Hãy sao chép trực tiếp từ ô văn bản');
+          }
+        });
+
+        document.getElementById('btn-export-json').addEventListener('click', () => {
+          const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `ky-luat-backup-${currentDateKey}.json`;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 3000);
+          showToast('Đã tải tệp sao lưu JSON');
+        });
+
+        document.getElementById('btn-restore-json').addEventListener('click', () => {
+          const raw = document.getElementById('backup-textarea').value.trim();
+          if (!raw) {
+            showToast('Vui lòng dán mã JSON trước');
+            return;
+          }
+          try {
+            const parsed = JSON.parse(raw);
+            mergeState(parsed);
+            persistState();
+            fullRender(false);
+            closeModal();
+            showToast('Đã khôi phục dữ liệu thành công');
+          } catch (_) {
+            showToast('Mã JSON không đúng định dạng');
+          }
+        });
+
+        // Tự căn lại thanh trượt và chiều cao khi xoay màn hình hoặc đổi kích thước
+        window.addEventListener('resize', () => {
+          positionSliderAndSlides(TAB_ORDER.indexOf(activeTab), false);
+          updateViewportHeight();
+        });
+
+        // Tự cập nhật sang ngày mới nếu để mở qua nửa đêm
+        setInterval(() => {
+          const freshKey = getTodayKey();
+          if (freshKey !== currentDateKey) {
+            currentDateKey = freshKey;
+            fullRender(false);
+          }
+        }, 60000);
+      }
+
+      function fullRender(animateSlider = false) {
+        applyTheme();
+        renderHeader();
+        renderTaskList('weekday');
+        renderTaskList('weekend');
+        renderShopeeFood(false);
+        renderHero();
+        syncTabClasses(activeTab);
+        positionSliderAndSlides(TAB_ORDER.indexOf(activeTab), animateSlider);
+        requestAnimationFrame(updateViewportHeight);
+      }
+
+      /* ============================================================
+         10. KHỞI CHẠY ỨNG DỤNG
+      ============================================================ */
+      async function init() {
+        attachAppIcons();
+        loadSyncState();
+        fullRender(false);
+        setupSliderAndSwipe();
+        bindEvents();
+
+        // Đồng bộ bổ sung từ IndexedDB nếu mới hơn
+        const idbState = await loadFromIDB();
+        if (idbState && (idbState.updatedAt || 0) > (state.updatedAt || 0)) {
+          mergeState(idbState);
+          fullRender(false);
+        }
+      }
+
+      window.addEventListener('load', init);
+    })();
+  </script>
+</body>
+</html>
